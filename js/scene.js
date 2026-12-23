@@ -117,7 +117,7 @@ export function createStarlightScene(container, onPhotoClick) {
   let photoMeshes = [];
   let photos = [];
   const loader = new THREE.TextureLoader();
-  const realFrameTex = loader.load('./assets/diamond-frame.png', (t) => { t.colorSpace = THREE.SRGBColorSpace; });
+  const realFrameTex = loader.load('./assets/diamond-frame.webp', (t) => { t.colorSpace = THREE.SRGBColorSpace; });
   let photosVisible = true;
   let hiddenPhotoIdx = -1;
 
