@@ -1,4 +1,5 @@
 // 星钻圣诞树 · 四大珠宝色盘、高密极细星沙与银河涟漪星海坐标生成器
+import { PRESET_NOTES } from './presetNotes.js';
 
 export const TREE_BASE_Y = -5.4;
 export const TREE_HEIGHT = 16.0;
@@ -211,12 +212,22 @@ export function buildGalaxySea(count) {
 const NOTE_KEY = 'xinzuan_photo_notes_v1';
 const WISH_KEY = 'xinzuan_wishes_v1';
 
-export function loadPhotoNotes() {
+function readLocalNotes() {
   try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch { return {}; }
 }
+
+// 站点预置的悄悄话（写在 js/presetNotes.js，随站点一起发布，访客可见）
+export function loadPhotoNotes() {
+  const merged = {};
+  for (const [file, text] of Object.entries(PRESET_NOTES)) {
+    merged[`folder-${file}`] = text;
+  }
+  return { ...merged, ...readLocalNotes() };
+}
 export function savePhotoNote(id, text) {
-  const all = loadPhotoNotes();
-  all[id] = text;
+  const all = readLocalNotes();
+  if (text && text.trim()) all[id] = text;
+  else delete all[id];
   localStorage.setItem(NOTE_KEY, JSON.stringify(all));
 }
 export function loadWishes() {

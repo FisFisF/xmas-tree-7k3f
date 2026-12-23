@@ -202,7 +202,7 @@ export function createStarlightScene(container, onPhotoClick) {
   }
 
   // 主题、形态与开场导演状态机
-  let activeTheme = 'silver', activeShape = 'tree', introTime = 0, introLandedBurst = false;
+  let activeTheme = 'rose', activeShape = 'tree', introTime = 0, introLandedBurst = false;
 
   function replayIntro() {
     introTime = 0;
@@ -294,7 +294,7 @@ export function createStarlightScene(container, onPhotoClick) {
     };
   }
 
-  setTheme('silver');
+  setTheme('rose');
   replayIntro();
 
   const ctrl = {

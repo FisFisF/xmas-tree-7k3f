@@ -1,0 +1,26 @@
+// 照片背面预置悄悄话：键是 photos/ 里的文件名，值是默认手记内容。
+// 访客在自己手机上手写的内容会覆盖这里的预置文字（存在访客本机 localStorage）。
+export const PRESET_NOTES = {
+  '030bf2cfbf474ba14658bc5ce98d91cc.jpg': '帅帅的青岛女孩',
+  '0762dfe583285668704a033c811b7d25.jpg': '看着你的笑我好像就足够～',
+  '120d27ca0580170bcfa0c559b6025706.jpg': '第一张照片不太敢亲密的～',
+  '6ebd17816277574b190e6f8e1aa10421.jpg': '小麦岛女神来了',
+  '19362dc2d90ae00f32601d8593c26a5f.jpg': '咖啡馆的那个座位～',
+  '23f37c40b399c799592534ed0d00cb1e.jpg': '🐰⛷️ing',
+  '3904ead1fc6df5deb78208fbcad0e36d.jpg': '西湖纵有千般美无你不过一滩水',
+  'c65b0fbdd1116debb4ac3a4406185bad.jpg': '🫰想亲….',
+  '3cc80c2bafce763babc043453bea497b.jpg': '啦啦啦啦啦好甜蜜呀',
+  'cb7425c8090532ea5e4a704e67587546.jpg': '神',
+  '41819ff82b417caa99872070999f32e6.jpg': '宝宝你好美…',
+  '187f72d90c419bb7ff8eafbf84151f02.jpg': '太阳竟然把你脸都晒红了',
+  '711f08c793b347a64357c5f4b279ba6d.jpg': '都市丽人',
+  'd8e5ddbbdce716e7ce4a04b2f30ddd13.jpg': '和女儿一样萌死了',
+  'e39ceda0f07e56b7fbbf05673a303562.jpg': '洁白的婚纱手捧着鲜花～',
+  '39f5bec53475b369883dc55f42c4ee59.jpg': 'svip的wink啦啦啦啦啦萌宝宝',
+  '7e11babde26da285ce8556165086bebb.jpg': '依旧会员专享嘿嘿',
+  '6b0227746d432bbec4ab3b4515436c69.jpg': '斜构图的神',
+  'bc2bfcd0528ed754e0261ab3868defdf.jpg': '累了就歇一会儿🥰',
+  'e5a5c8be17aea6aa08a4dbdc97512b23.jpg': '花墙女孩',
+  'f725f9271af3df1e868bea92ea2bc600.jpg': '谁的睫毛掉我手上啦',
+  '37aef09b4149396123500b2534d37cbd.jpg': '降温了我该说天冷了还是我想你了',
+};
