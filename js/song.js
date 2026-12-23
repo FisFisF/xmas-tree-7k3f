@@ -14,6 +14,9 @@ const tip = document.getElementById('songTip');
 let failed = false;
 let hideTimer = 0;
 
+// 自动播放时音量别太冲，上来就炸会吓到人
+audio.volume = 0.55;
+
 function showPanel(autoHide = true) {
   panel.hidden = false;
   clearTimeout(hideTimer);
@@ -84,3 +87,52 @@ document.addEventListener('click', (e) => {
   if (panel.contains(e.target)) return;
   panel.hidden = true;
 });
+
+// ── 打开页面就自动播放 ────────────────────────────────
+// 浏览器安全策略：没有用户手势时带声音的播放会被拦。
+// 策略：进页面先尝试直接播；被拦了就埋伏一次性的“首次触摸”监听，
+// 她只要碰一下屏幕（拖星星、点点按钮都算）音乐立刻接上。
+let gestureArmed = false;
+
+function startMusic(isAuto) {
+  if (failed || !audio.paused) return;
+  audio.play().then(() => {
+    paint(true);
+    btn.classList.remove('autoplay-wait');
+    if (!isAuto) showPanel();
+  }).catch((err) => {
+    if (err && err.name === 'NotAllowedError') {
+      armFirstGesture();
+      return;
+    }
+    failed = true;
+    paint(false);
+    if (!isAuto) toggleFail();
+  });
+}
+
+function armFirstGesture() {
+  if (gestureArmed) return;
+  gestureArmed = true;
+  btn.classList.add('autoplay-wait');
+
+  const onGesture = () => {
+    disarm();
+    if (failed || !audio.paused) return;
+    audio.play().then(() => {
+      paint(true);
+      btn.classList.remove('autoplay-wait');
+    }).catch(() => {});
+  };
+  const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  const disarm = () => events.forEach((t) => document.removeEventListener(t, onGesture, true));
+  events.forEach((t) => document.addEventListener(t, onGesture, true));
+}
+
+function toggleFail() {
+  tip.textContent = '这首歌暂时没能直接播放，点这里去网易云听 →';
+  tip.setAttribute('href', FALLBACK);
+  tip.style.display = 'block';
+}
+
+window.setTimeout(() => startMusic(true), 400);
