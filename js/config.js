@@ -1,5 +1,5 @@
 // 星钻圣诞树 · 四大珠宝色盘、高密极细星沙与银河涟漪星海坐标生成器
-import { PRESET_NOTES } from './presetNotes.js';
+import { PRESET_NOTES } from './presetNotes.js?v=10';
 
 export const TREE_BASE_Y = -5.4;
 export const TREE_HEIGHT = 16.0;

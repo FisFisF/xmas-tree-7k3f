@@ -172,7 +172,35 @@
     </div>
   </div>
 
+  <!-- 《99》点唱机：播放网易云音乐官方外链，不在本站存放音频 -->
+  <div class="song-dock" id="songDock">
+    <div class="song-panel" id="songPanel" hidden>
+      <div class="song-head"><span>TizzyT ·《99》</span></div>
+      <p class="song-tip">我想要笑容永远挂在你的脸。</p>
+      <a
+        class="song-fallback"
+        id="songTip"
+        href="https://music.163.com/song?id=2741144144"
+        target="_blank"
+        rel="noopener"
+        >没声音？点这里在网易云音乐里听 →</a
+      >
+      <button class="song-close" id="songClose" aria-label="收起">✕ 收起</button>
+    </div>
+    <button class="song-btn" id="songBtn" aria-label="播放 TizzyT 的《99》">
+      <span class="song-note" id="songNote">♪</span>
+      <span class="song-label" id="songLabel">听《99》</span>
+    </button>
+    <audio
+      id="songAudio"
+      src="https://music.163.com/song/media/outer/url?id=2741144144.mp3"
+      preload="none"
+      loop
+    ></audio>
+  </div>
+
   <div class="toast" id="toast"></div>
-  <script type="module" src="./js/interact.js"></script>
+  <script type="module" src="./js/interact.js?v=6"></script>
+  <script type="module" src="./js/song.js?v=6"></script>
 </body>
 </html>

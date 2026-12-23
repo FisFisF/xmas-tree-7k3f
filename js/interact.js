@@ -165,6 +165,9 @@ function fillPolaroidContent(idx) {
   $('polaroidBackTitle').textContent = `✦ ${item.title} 手记`;
   const notes = loadPhotoNotes();
   noteInput.value = notes[item.id] || '';
+  const noteTxt = (notes[item.id] || '').trim();
+  noteInput.classList.toggle('note-long', noteTxt.length > 30 && noteTxt.length <= 70);
+  noteInput.classList.toggle('note-xlong', noteTxt.length > 70);
   $('noteSavedTip').textContent = notes[item.id] ? '已从本机读取 ✓' : '写完自动保存在本机';
   refreshNotePreview(item.id);
 }
