@@ -185,7 +185,13 @@ export function createStarlightScene(container, onPhotoClick) {
         picMat.map = tex;
         picMat.needsUpdate = true;
       };
-      loader.load(item.url, applyTex, undefined, () => {
+      loader.load(item.thumbUrl || item.url, applyTex, undefined, () => {
+        if (item.thumbUrl) {
+          loader.load(item.url, applyTex, undefined, () => {
+            if (item.fallbackUrl) loader.load(item.fallbackUrl, applyTex);
+          });
+          return;
+        }
         if (item.fallbackUrl) loader.load(item.fallbackUrl, applyTex);
       });
 

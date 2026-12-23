@@ -83,6 +83,8 @@ export async function loadFolderPhotos() {
       id: `folder-${filename}`,
       title: `回忆 #${idx + 1}`,
       url: `./photos/${encodeURIComponent(filename)}`,
+      // 树上挂的小相框只用 300px 缩略图（整站 0.8MB），点开大图才加载原图
+      thumbUrl: `./photos/thumbs/${encodeURIComponent(filename)}`,
       source: 'folder',
     }));
   } catch {

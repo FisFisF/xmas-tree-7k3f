@@ -1,5 +1,5 @@
 // 星钻圣诞树 · 防误触精准手势识别引擎（手掌尺寸归一化 + 握拳/捏合彻底互斥 + 防抖稳定帧 + 单指左滑银河雨）
-import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
+// 注意：MediaPipe 只在真正打开"手势控制"时才动态加载，不拖慢首屏
 
 export function createGestureController({ video, camBox, gestureBtn, gestureTag, onToast, handlers }) {
   let handLandmarker = null;
@@ -180,6 +180,7 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
     gestureBtn.textContent = '✋ 加载离线模型…';
     try {
       if (!handLandmarker) {
+        const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision');
         const vision = await FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
         handLandmarker = await HandLandmarker.createFromOptions(vision, {
           baseOptions: { modelAssetPath: './vendor/mediapipe/hand_landmarker.task', delegate: 'GPU' },
